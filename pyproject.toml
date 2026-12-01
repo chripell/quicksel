@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quicksel"
+version = "0.1.0"
+description = "Fast GTK 4 picture selector that categorizes images via single-key symlinks."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+dependencies = [
+    "PyGObject",
+    "Pillow",
+    "numpy",
+]
+
+[project.scripts]
+quicksel = "quicksel.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["quicksel*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
